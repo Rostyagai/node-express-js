@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express.js + Fetch API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .card { padding: 20px; border: 1px solid #ccc; border-radius: 8px; max-width: 300px; }
+    </style>
+</head>
+<body>
+
+    <h1>Moja pierwsza aplikacja Fullstack</h1>
+    
+    <div class="card">
+        <h3>Dane studenta:</h3>
+        <p><strong>Imię:</strong> <span id="first-name">Ładowanie...</span></p>
+        <p><strong>Nazwisko:</strong> <span id="last-name">Ładowanie...</span></p>
+        <p><strong>Nr indeksu:</strong> <span id="index-number">Ładowanie...</span></p>
+    </div>
+
+    <script>
+        // Funkcja pobierająca dane z serwera
+        async function loadStudentData() {
+            try {
+                // Pobieramy dane z endpointu, który został stworzony w Express
+                const response = await fetch('/api/hello');
+                const data = await response.json(); // Konwertujemy odpowiedź na JSON
+
+                // Znajdujemy elementy na stronie i zmieniamy ich tekst na dane z serwera
+                document.getElementById('first-name').innerText = data.firstName;
+                document.getElementById('last-name').innerText = data.lastName;
+                document.getElementById('index-number').innerText = data.indexNumber;
+            } catch (error) {
+                console.error("Błąd podczas pobierania danych:", error);
+            }
+        }
+
+        // Wywołujemy funkcję natychmiast po załadowaniu strony
+        loadStudentData();
+    </script>
+</body>
+</html>
